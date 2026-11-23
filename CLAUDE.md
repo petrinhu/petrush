@@ -1,11 +1,16 @@
-# CLAUDE.md — petrush (Shell CLI / Ferramenta Diagnóstica em C)
+# CLAUDE.md: petrush (shell interativo em C23)
 
-Preferências específicas deste projeto. Regras universais em `~/.claude/CLAUDE.md` continuam valendo 100%.
+Preferências específicas deste projeto. As leis universais de `~/.claude/GODS_LAWS.md` (índice no `~/.claude/CLAUDE.md`) valem 100%.
 
-## Manuais canônicos do vault (inclusão obrigatória)
+- Repo: `git@github.com:petrinhu/petrush.git`.
+- Licença: **GNU Affero General Public License v3.0 (AGPL-3.0)**, arquivo oficial `LICENSE.md` na raiz. Uso comercial é permitido, desde que o código-fonte de versões modificadas (incluindo as oferecidas em rede) seja disponibilizado sob a mesma licença. Link oficial: https://www.gnu.org/licenses/agpl-3.0.html
 
-O petrush **inclui** (não substitui) os manuais da raiz do vault. Mapa + adaptação C23:
-[`docs/standards.md`](docs/standards.md).
+## Testes
+
+- Unitário: **acutest** (`tests/test_*.c`).
+- Integração: **smoke** (`tests/smoke/pudo-smoke.sh`) + target CMake `check` / `smoke` / `verify`.
+
+## Manuais canônicos do vault
 
 | Manual | Caminho (absoluto nesta máquina) |
 |--------|----------------------------------|
@@ -15,78 +20,25 @@ O petrush **inclui** (não substitui) os manuais da raiz do vault. Mapa + adapta
 | AUDITORIAS | `/home/petrus/IDrive/Documentos/projetos_claudebrain/AUDITORIAS.md` |
 | DEPLOY_CHECKLIST | `/home/petrus/IDrive/Documentos/projetos_claudebrain/DEPLOY_CHECKLIST.md` |
 
-**Antes de escrever código:** CONTRACT (camadas, clean code, §11) + TESTES (T1/T2/T4/T15) + TDD em tudo (abaixo).  
-**Antes de planejar entrega:** AGILE (histórias, DoD).  
-**Antes de auditoria/release pesada:** AUDITORIAS + gates do CONTRACT §11.  
-**Antes de setuid/`pudod` em sistema:** DEPLOY_CHECKLIST + `docs/security/`.
-
-Hierarquia de autoridade: líder → CONTRACT → TESTES/AUDITORIAS → AGILE → DEPLOY_CHECKLIST → este CLAUDE.md → `docs/*`.
-
-## Regra de Processo (cross-project, 2026-05-27)
-
-**NUNCA tomar decisões de design ou arquitetura sem consultar o usuário antes.**
-
-- Sempre apresentar **opções claras** (2–3 alternativas) com prós, contras, impacto em camadas, esforço e trade-offs.
-- O usuário decide. Só então codificar ou estruturar.
-- Esta regra foi registrada também via memo_persistente (feedback + apêndice universal).
-
-## Natureza do petrush (decidido 2026-05-27)
-
-- **Opção A escolhida (final)**: Shell Interativo REPL clássico.
-- Prompt persistente (`petrush> ` ou customizável via PETRUSH_PS1), loop de leitura, execução de comandos externos do PATH + builtins.
-- Características MVP: history persistente, ~/.petrushrc, tratamento de SIGINT, variáveis de ambiente, builtins essenciais (cd, pwd, echo, export, history, help, exit...).
-- Não é ferramenta de diagnóstico custom pesada nem CLI de subcomandos pura. É um shell interativo leve em C23.
-- Futuro: builtins diagnósticos/AI podem ser adicionados depois (sem inflar o MVP de shell básico).
-
-## Stack confirmada
-- C23 + CMake + hardening (ASan/UBSan, PIE, FORTIFY, relro etc.) + cppcheck/clang-tidy.
-- 4 camadas (Front/Mid/Back/Foundation) mesmo em ferramenta pequena.
-- TODO.md canônico no formato tab_pendencias.
-- Repo: **somente GitHub** (`git@github.com:petrinhu/petrush.git`). Codeberg/Forgejo deprecado (política 2026-07-25).
-
-## TDD em tudo (regra fixa — 2026-08-03)
-
-**Sempre que for escrever ou alterar comportamento de código**, o ciclo é **red → green → refactor**. Não é “TDD só mid/back”: vale para **qualquer** camada (front/mid/back/foundation), parser, dispatcher, process, pudo, main/REPL (via teste + smoke), e bugfix.
-
-### Ordem obrigatória
-
-1. **Red** — escrever ou estender o teste **primeiro** (acutest em `tests/`, smoke em `tests/smoke/` quando for integração ponta-a-ponta). Rodar e **provar vermelho** (falha esperada). Sem evidência de vermelho, **não** há licença para implementar produção.
-2. **Green** — mínimo de código de produção para o teste passar. Sem refatoração paralela, sem “já deixo genérico”.
-3. **Refactor** — limpar com a suíte **verde**. Se quebrar, voltar ao green antes de seguir.
-
-### O que conta como “escrever código”
-
-- Feature nova, bugfix, hardening de comportamento, mudança de contrato de API interna.
-- Ajuste de parser/dispatcher/process/builtins/pudo/pudod/env/REPL.
-
-### Exceções (declarar no commit/mensagem, nunca default)
-
-- Doc-only, formatação de comentário sem mudar comportamento, renomeação mecânica coberta por testes já existentes (ainda assim rodar a suíte).
-- Exploração throwaway em `/var/tmp` **não** vira commit sem antes ter teste.
-
-### Evidência na sessão
-
-Ao relatar trabalho de código: dizer explicitamente **qual teste ficou vermelho**, **qual comando mostrou isso**, depois **o green**, depois refactor se houver. “Implementei e os testes passaram” sem red prévio = processo errado.
-
-### Frameworks deste repo
-
-- Unitário: **acutest** (`tests/test_*.c`).
-- Integração: **smoke** (`tests/smoke/pudo-smoke.sh`) + target CMake `check` / `smoke` / `verify`.
-
-## Licença
-
-- **GNU Affero General Public License v3.0 (AGPL-3.0)**
-- Arquivo oficial: `LICENSE.md` na raiz do projeto.
-- Uso comercial é permitido, desde que o código-fonte de versões modificadas (incluindo as oferecidas em rede) seja disponibilizado sob a mesma licença.
-- Link oficial: https://www.gnu.org/licenses/agpl-3.0.html
-
-## Pendências
-A tabela de pendências e planejamento do projeto está em `TODO.md` na raiz (ordenada por execução, coluna Onda marca passos paralelizáveis).
+Mapa e adaptação C23: [`docs/standards.md`](docs/standards.md). Quando consultar cada um: PE-01.
 
 ## Referências rápidas
+
 - Standards vault (5 manuais): [`docs/standards.md`](docs/standards.md).
 - Plano de implementação aprovado: `.grok/sessions/.../plan.md` (atualizado com escolha final Opção A).
 - Docs universais: `~/.claude/docs/`.
 - Skills proativas: `tab_pendencias`, `memo_persistente`, `proj_software`, `suporte-linux`.
 
-Qualquer dúvida de design → apresentar opções primeiro.
+## Leis do projeto
+
+Leia [`GODS_LAWS.md`](GODS_LAWS.md) antes de agir. `L-NN` sem prefixo é lei global.
+
+| Lei | Gatilho: dispara quando você vai... |
+|---|---|
+| [PE-01](GODS_LAWS.md#pe-01) | escrever código, planejar entrega, auditar, preparar release, ou mexer em setuid ou `pudod` |
+| [PE-02](GODS_LAWS.md#pe-02) | propor recurso, comando ou escopo novo para o petrush |
+| [PE-03](GODS_LAWS.md#pe-03) | mexer em build, flags, ferramenta de análise ou na divisão em camadas |
+| [PE-04](GODS_LAWS.md#pe-04) | escrever ou alterar comportamento de código, corrigir bug, ou relatar trabalho de código |
+
+## Pendências
+A tabela de pendências e planejamento do projeto está em `TODO.md` na raiz (ordenada por execução, coluna Onda marca passos paralelizáveis).
